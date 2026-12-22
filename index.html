@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="내가 좋아하는 것들로 가득 찬 공간. 캐릭터 아카이브와 프롬프트 라이브러리.">
+<meta property="og:title" content="CONTINUE? — THIS IS MY PLAYGROUND.">
+<meta property="og:description" content="내가 좋아하는 것들로 가득 찬 공간.">
+<meta property="og:url" content="https://seopk01.github.io/continue-archive/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CONTINUE? — THIS IS MY PLAYGROUND.">
+<meta name="twitter:description" content="내가 좋아하는 것들로 가득 찬 공간.">
+<title>CONTINUE? — personal creative archive</title>
+<style>
+:root{--bg:#050505;--panel:#0b0b0d;--ink:#f4f4f6;--muted:#85858d;--line:#29292e;--silver:#c9c9d2;--glow:#ededf5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.025em;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.45) 100%);opacity:.8}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#050505;position:relative;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between}.logo{font-size:17px;font-weight:900;letter-spacing:-.07em;text-transform:uppercase}.logo span{color:#aaaab5}.links{display:flex;gap:26px;font-size:10px;color:#aaaab1;letter-spacing:.12em}.links a:hover{color:white;text-shadow:0 0 9px #fff}
+.status{position:absolute;left:24px;top:19px;font:10px monospace;color:#d4d4dc;letter-spacing:.08em}.status b{font-size:13px;letter-spacing:3px;margin-right:10px}.battery{position:absolute;right:25px;top:20px;width:27px;height:12px;border:1px solid #aaaab5;padding:2px}.battery:after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:#aaaab5}.battery i{display:block;width:55%;height:100%;background:#aaaab5}
+.hero{min-height:570px;padding:95px 0 75px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.eyebrow{font:11px monospace;letter-spacing:.2em;color:#bdbdc8;text-transform:uppercase;text-shadow:0 0 8px #777}.eyebrow:before,.eyebrow:after{content:"✦";margin:0 13px;color:#e4e4ed}
+h1{font-family:Arial,"Pretendard",sans-serif;font-size:clamp(55px,10vw,112px);line-height:.88;letter-spacing:-.09em;font-weight:900;margin:25px 0 20px;text-transform:uppercase;color:#f2f2f7;text-shadow:0 2px 0 #aaa,0 4px 0 #777,0 6px 0 #4b4b52,0 9px 18px #000,0 0 20px rgba(255,255,255,.22)}h1 .outline{display:block;color:#080809;-webkit-text-stroke:1.5px #d8d8e0;text-shadow:0 4px 0 #42424a,0 9px 18px #000}
+.intro{font-size:13px;line-height:1.9;color:#a3a3ad;max-width:470px}.spark{position:absolute;color:#d9d9e3;text-shadow:0 0 12px white;font-size:23px;animation:twinkle 3s ease-in-out infinite}.s1{left:18%;top:27%}.s2{right:18%;top:33%;animation-delay:1s}.s3{left:29%;bottom:22%;font-size:13px}.s4{right:28%;bottom:18%;font-size:16px;animation-delay:1.7s}@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.wave{position:absolute;bottom:-75px;left:-8%;width:116%;height:235px;opacity:.7;transform:rotate(-2deg);background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(205,205,220,.22) 18px 19px),repeating-linear-gradient(90deg,transparent 0 24px,rgba(205,205,220,.2) 25px 26px);border-radius:50% 50% 0 0;clip-path:polygon(0 25%,12% 8%,25% 35%,39% 72%,53% 45%,68% 15%,83% 55%,100% 30%,100% 100%,0 100%);mask-image:linear-gradient(to top,black,transparent)}
+.actions{display:flex;gap:12px;margin-top:24px;position:relative;z-index:2}.btn{font:11px monospace;letter-spacing:.1em;border:1px solid #aaaab5;background:linear-gradient(#242429,#0b0b0d);padding:14px 22px;box-shadow:0 0 0 3px #17171b,0 0 15px rgba(210,210,230,.12);transition:.2s}.btn:hover{background:#eeeef5;color:#050505;box-shadow:0 0 22px rgba(240,240,255,.45);transform:translateY(-2px)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:15px 0 22px;border-bottom:1px solid var(--line);padding-bottom:13px}.section-head h2{font-size:15px;font-weight:700;letter-spacing:.03em;margin:0}.section-head small{font:10px monospace;letter-spacing:.12em;color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.tile{background:linear-gradient(145deg,#111114,#070708 70%);border:1px solid #34343b;padding:25px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}.tile:before{content:"";position:absolute;width:150px;height:150px;right:-45px;top:-55px;border:1px solid #44444d;border-radius:50%;box-shadow:0 0 0 15px #17171a,0 0 0 30px #101013;opacity:.45}.tile:hover{transform:translateY(-4px);border-color:#bdbdc8;box-shadow:0 0 24px rgba(220,220,235,.12)}.tile .num{font:10px monospace;color:#bdbdc8;letter-spacing:.12em}.tile h3{font-size:20px;font-weight:600;margin:24px 0 8px}.tile p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}.arrow{align-self:flex-end;font-size:19px;color:#c5c5cf}.quote{margin:70px 0 60px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.quote p{font:italic 24px/1.3 Georgia,serif;margin:0;color:#dedee7;text-shadow:0 0 12px #555}.quote span{font:10px monospace;color:var(--muted);letter-spacing:.1em}footer{padding:24px 0 36px;display:flex;justify-content:space-between;font:10px monospace;color:#777780;letter-spacing:.08em}
+
+/* RETRO GAME HUD */
+.hero{min-height:620px;padding-top:80px}
+.hero:before{content:"";position:absolute;inset:25px 7% 15px;border:1px solid #292930;clip-path:polygon(0 0,18% 0,18% 1px,82% 1px,82% 0,100% 0,100% 100%,72% 100%,72% calc(100% - 1px),28% calc(100% - 1px),28% 100%,0 100%);opacity:.8}
+.game-hud{position:absolute;inset:40px 5%;pointer-events:none;color:#bfc0ca;font:10px monospace;letter-spacing:.12em;text-align:left}
+.hud-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #282830;padding:10px 0}
+.hud-label{color:#777781}.hp{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}.hp i{display:block;width:13px;height:7px;background:#d9d9e2;box-shadow:0 0 5px #aaa}
+.hud-bottom{position:absolute;bottom:25px;left:0;right:0;display:flex;justify-content:space-between;align-items:end}
+.level{border-left:2px solid #c8c8d3;padding-left:10px;line-height:1.8}.level strong{display:block;color:#eee;font-size:13px}
+.pixel-heart{font-size:22px;letter-spacing:3px;color:#d8d8e2;text-shadow:0 0 10px #aaa;position:absolute;top:24%;left:13%;transform:rotate(-8deg)}
+.crosshair{position:absolute;right:14%;top:24%;width:70px;height:70px;border:1px solid #55555f;border-radius:50%;opacity:.65}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#777781}.crosshair:before{width:100px;height:1px;left:-16px;top:34px}.crosshair:after{height:100px;width:1px;top:-16px;left:34px}
+.pixel-block{position:absolute;right:13%;left:auto;bottom:34%;width:42px;height:42px;background:linear-gradient(90deg,#777 0 25%,transparent 25% 50%,#aaa 50% 75%,transparent 75%),linear-gradient(#aaa 0 25%,transparent 25% 50%,#555 50% 75%,transparent 75%);background-size:21px 21px;opacity:.55;filter:drop-shadow(0 0 7px #aaa)}
+.start-prompt{font:11px monospace;letter-spacing:.18em;color:#eee;margin-top:24px;animation:blink 1.3s steps(2,start) infinite}.start-prompt:before{content:"▶ ";color:#aaa}@keyframes blink{50%{opacity:.25}}
+.hero .eyebrow:before,.hero .eyebrow:after{content:"//";font-size:12px}
+h1{font-size:clamp(58px,10vw,108px);letter-spacing:-.075em;line-height:1;margin:30px 0 24px;white-space:nowrap}h1 .outline{display:inline;color:#f2f2f7;-webkit-text-stroke:0;text-shadow:0 2px 0 #aaa,0 4px 0 #777,0 6px 0 #4b4b52,0 9px 18px #000,0 0 20px rgba(255,255,255,.22)}
+.tile{background:linear-gradient(135deg,#111116,#050506 75%);border-color:#393942}.tile:after{content:"SELECT ▶";position:absolute;right:22px;top:20px;font:9px monospace;color:#666671;letter-spacing:.12em}.tile:hover:after{color:#eee}
+.quote p{font-family:monospace;font-style:normal;letter-spacing:-.04em}.quote span:before{content:"■ ";color:#bdbdc8}
+@media(max-width:700px){.hero{min-height:530px}.game-hud{inset:25px 3%;font-size:8px}.pixel-heart{left:7%;top:23%;font-size:17px}.crosshair{right:8%;top:23%;transform:scale(.7)}.pixel-block{right:7%;left:auto;bottom:33%;transform:scale(.8)}.hud-bottom{bottom:15px}h1{font-size:clamp(52px,12vw,82px)}}
+
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}header{height:62px}.status{left:12px;top:7px;font-size:8px}.battery{right:12px;top:8px}.links{gap:12px;font-size:9px}.hero{min-height:500px;padding:70px 0 55px}h1{font-size:clamp(46px,11.5vw,68px)}.intro{font-size:12px}.s1{left:8%}.s2{right:8%}.s3{left:16%}.s4{right:15%}.tiles{grid-template-columns:1fr;gap:10px}.tile{min-height:150px;padding:20px}.quote{margin:48px 0;align-items:flex-start;flex-direction:column}.quote p{font-size:20px}footer{gap:12px;flex-wrap:wrap}}
+
+/* TERMINAL SYSTEM REDESIGN */
+.hero:before{inset:28px 5% 18px;border:1px solid #25252a;clip-path:none;opacity:.7}
+.game-hud,.pixel-heart,.crosshair,.pixel-block{display:none}
+.terminal-window{position:relative;width:min(760px,94%);margin:0 auto 8px;text-align:left;border:1px solid #3b3b43;background:rgba(7,7,9,.92);box-shadow:0 0 0 5px #0b0b0e,0 0 35px rgba(190,190,210,.08);font-family:monospace;z-index:2}
+.terminal-bar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #33333b;background:#111115;color:#85858f;font-size:9px;letter-spacing:.12em}
+.terminal-bar span:first-child{color:#bdbdc7;letter-spacing:.2em}.terminal-content{padding:clamp(22px,5vw,48px)}
+.term-line{margin:0 0 9px;color:#777782;font:10px/1.5 monospace;letter-spacing:.12em}.term-line span{color:#d8d8e0}.online{color:#eee!important;text-shadow:0 0 8px #aaa}
+.term-divider{height:1px;background:linear-gradient(90deg,#55555f,transparent);margin:25px 0 28px}
+.terminal-content .eyebrow{font-size:10px;letter-spacing:.16em}.terminal-content .eyebrow:before,.terminal-content .eyebrow:after{content:"//";margin:0 9px}
+.terminal-content h1{font-size:clamp(48px,9vw,95px);margin:24px 0 20px;text-align:center}
+.terminal-content .intro{text-align:center;margin:0 auto}.terminal-content .start-prompt{text-align:center;margin-top:28px;color:#c9c9d2}
+.cursor-line{font:12px monospace;color:#bbb;margin:20px 0 0;letter-spacing:.08em}.cursor{animation:blink 1s steps(2,start) infinite;color:#fff}
+.wave{opacity:.18}
+.tile{border-radius:0}.tile:before{border-radius:0;box-shadow:0 0 0 15px #17171a,0 0 0 30px #101013}
+@media(max-width:700px){.terminal-window{width:100%;}.terminal-bar{font-size:8px;padding:0 9px}.terminal-content{padding:22px 14px}.terminal-content h1{font-size:clamp(42px,10.5vw,66px)}.term-line{font-size:8px}.hero:before{inset:18px 2% 12px}}
+
+.character-entry{{align-items:flex-start}}.character-thumb img{{width:100%;height:100%;object-fit:cover;display:block}}.character-data details{{margin-top:14px;border-top:1px solid #29292e;padding-top:12px}}.character-data summary{{cursor:pointer;color:#c5c5d0;font:11px monospace;letter-spacing:.08em}}.prompt-text{{font:11px/1.7 monospace;color:#bfc0ca;overflow-wrap:anywhere;background:#111115;padding:12px}}.copy-prompt{{margin-top:4px;font-size:10px}}@media(max-width:600px){{.character-entry{{flex-wrap:wrap}}.character-thumb{{width:100%;max-width:230px;height:250px}}}}
+
+/* Ensure prompt-copy button text is readable */
+button.copy-prompt, .copy-prompt { color: #ffffff !important; background: #17171c !important; border-color: #bfc0ca !important; }
+button.copy-prompt:focus, button.copy-prompt:hover { color: #ffffff !important; }
+.character-entry{align-items:flex-start}.character-thumb{align-self:flex-start;margin-top:0}.character-data{align-self:flex-start}
+
+/* SITE-WIDE PIXEL CURSOR */
+* { cursor: url("pixel-cursor-small.png") 2 2, auto !important; }
+a, button, [role="button"], summary, input[type="submit"] { cursor: url("pixel-pointer-small.png") 8 2, pointer !important; }
+</style>
+</head>
+<body>
+<header><div class="status"><b>♥ ♥ ♥</b> ARCHIVE / ONLINE</div><div class="battery"><i></i></div><div class="wrap nav"><a class="logo" href="#">CONTINUE<span>?</span></a></div></header>
+<main class="wrap">
+<section class="hero" id="about"><div class="terminal-window"><div class="terminal-bar"><span>● ● ●</span><span>CONTINUE_SYSTEM // TERMINAL</span><span>SYS.01</span></div><div class="terminal-content"><p class="term-line">BOOT SEQUENCE <span>[ COMPLETE ]</span></p><p class="term-line">USER : PLAYER 01</p><p class="term-line">DIRECTORY : /PERSONAL/GAME_FILE</p><p class="term-line">STATUS : <span class="online">ONLINE</span></p><div class="term-divider"></div><div class="eyebrow">PLAYER 01 / PERSONAL GAME FILE</div><h1>CONTINUE<span class="outline">?</span></h1><p class="intro">THIS IS MY PLAYGROUND.<br/>내가 좋아하는 것들로 가득 찬 공간.</p><div class="start-prompt">PRESS ENTER TO ACCESS</div><p class="cursor-line">&gt; <span class="cursor">_</span></p></div></div><div class="wave"></div></section>
+<section id="archive"><div class="section-head"><h2>SELECT YOUR DESTINATION</h2><small>CREATIVE FILES / 01—02</small></div><div class="tiles">
+<a class="tile" href="#characters" onclick="openArchive(event)"><div class="num">FILE_01 / CHARACTERS</div><div><h3>Character archive</h3><p>내가 만든 캐릭터를 모아두는 곳</p></div><div class="arrow">↗</div></a>
+<a class="tile" href="#prompt-notes" id="prompts" onclick="openPromptNotes(event)"><div class="num">FILE_02 / PROMPT LIBRARY</div><div><h3>Prompt notes</h3><p>마음에 든 프롬프트를 모아두는 곳</p></div><div class="arrow">↗</div></a>
+</div></section>
+<section class="prompt-page" id="prompt-notes"><div class="section-head"><h2>PROMPT NOTES / FILE_02</h2><small>REFERENCE LIBRARY / 07 ENTRIES</small></div><div class="prompt-list"><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_01.webp','PROMPT_02.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_01.webp" alt="STRAWBERRY MILK" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 02</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 001 / SAVED</p><h3>STRAWBERRY MILK</h3><p class="prompt-text">cute person, gender-neutral outfit, oversized cream hoodie, fluffy white scarf, small bear-shaped hair clip, holding a strawberry milk carton with both hands, sipping through a straw, puffed cheeks, sparkling eyes, adorable expression, close-up, chest-up composition, slightly tilted head, character filling the frame, plain background, soft diffused lighting, cozy cute atmosphere</p><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2086616318590246929" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_03.webp','PROMPT_04.webp','PROMPT_05.webp','PROMPT_06.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_03.webp" alt="WHITE CHAISE &amp; BOTTLE" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 04</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 002 / SAVED</p><h3>WHITE CHAISE &amp; BOTTLE</h3><p class="prompt-text">solo, lying back on a white tufted chaise, holding a bottle, damask wallpaper, red sofa, wooden table, another bottle on the table, dramatic warm lighting, close-up composition, close-up, reclining pose, bottle held near the face, visible arm tattoos, white tufted chaise as the main foreground element</p><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2094998167838470506" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_07.webp','PROMPT_08.webp','PROMPT_09.webp','PROMPT_10.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_07.webp" alt="GOTHIC MAID" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 04</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 003 / SAVED</p><h3>GOTHIC MAID</h3><p class="prompt-text">solo, low-angle cinematic shot, dramatic composition, dark moody background, cool blue and purple lighting, deep shadows, gothic aesthetic, low-key lighting, cool-toned shadows, high contrast, mysterious ambiance, highly detailed, wearing a black and white gothic maid outfit, massive chest cutout, exposed muscular chest and abs, delicate white lace ruffles framing the cutout, high ruffled collar, white apron tied at waist, frilly maid headband</p><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2095049857539162212" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_11.webp','PROMPT_12.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_11.webp" alt="KATANA &amp; CHERRY BLOSSOMS" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 02</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 004 / SAVED</p><h3>KATANA &amp; CHERRY BLOSSOMS</h3><p class="prompt-text">solo, upper body focus, view from behind, looking back over shoulder, side profile, holding a katana over shoulders behind neck, gripping sword hilt with one hand, indoor room, shoji screen windows, cherry blossoms outside, sunlight filtering through window, dramatic light and shadow, moody atmosphere, open robe, robe slipped down shoulders, bare back, black kimono robe draped low, white lining</p><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2096384546677932322" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_13.webp','PROMPT_14.webp','PROMPT_15.webp','PROMPT_16.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_13.webp" alt="BALCONY AT SUNSET" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 04</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 005 / SAVED</p><h3>BALCONY AT SUNSET</h3><p class="prompt-text">Urban apartment balcony at sunset, warm golden-hour sunlight, city skyline background, black metal railing, open glass door, quiet residential atmosphere, deep shadows, cinematic lighting, muted neutral color palette, editorial photography style, side profile, medium shot, three-quarter view, leaning forward against railing, holding a lit cigarette near mouth, subtle wisp of smoke, relaxed contemplative pose, looking toward distant skyline</p><div class="prompt-clothes"><h4>[의상]</h4><p><b>여</b><br>loose black satin camisole, relaxed draped fit, simple minimal styling</p><p><b>남</b><br>loose black satin sleeveless top, relaxed draped fit, simple minimal styling</p></div><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2101015164858646805" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_17.webp','PROMPT_18.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_17.webp" alt="RETRO CRT TV &amp; MICROPHONE" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 02</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 006 / SAVED</p><h3>RETRO CRT TV &amp; MICROPHONE</h3><p class="prompt-text">a vintage retro CRT television, character appearing inside the TV screen, face and upper torso visible within the screen, holding a vintage handheld microphone near the mouth, speaking into the microphone, looking toward the viewer, close-up framing, old analog television, thick rounded TV frame, curved glass screen, subtle screen reflections, soft screen glow, visible analog static noise, fine film grain, TV snow, horizontal scanlines, slight signal interference, subtle image distortion, faint flickering effect, nostalgic analog television aesthetic, centered composition</p><div class="prompt-clothes"><h4>[의상]</h4><p><b>여</b><br>vintage cream blouse, rounded Peter Pan collar, dark red ribbon tie, puff sleeves, subtle lace trim, retro 1980s-inspired style</p><p><b>남</b><br>vintage cream collared shirt, dark brown knit vest, dark red necktie, relaxed fit, retro 1980s-inspired style, oversized sunglasses</p></div><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2107412502992535746" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article><article class="prompt-card"><div class="prompt-gallery" data-images="['PROMPT_19.webp','PROMPT_20.webp']"><button class="slide-arrow prev" onclick="slidePrompt(this,-1)" aria-label="Previous image">‹</button><img src="PROMPT_19.webp" alt="AFTER-SCHOOL CLASSROOM" loading="lazy"><button class="slide-arrow next" onclick="slidePrompt(this,1)" aria-label="Next image">›</button><span class="slide-count">01 / 02</span></div><div class="prompt-info"><p class="term-line">PROMPT FILE : 007 / SAVED</p><h3>AFTER-SCHOOL CLASSROOM</h3><p class="prompt-text">solo, sitting on the edge of a classroom desk, one leg casually dangling, relaxed posture, one hand resting on the desk, looking toward the camera, empty classroom, after school, rows of empty desks and chairs, large classroom windows, late afternoon sunlight streaming through the windows, soft window shadows, chalkboard, quiet atmosphere, realistic classroom interior, natural composition, medium shot</p><div class="prompt-clothes"><h4>[의상]</h4><p><b>여</b><br>loose white button-up shirt, dark gray knit vest, pleated dark gray midi skirt, slightly oversized fit, rolled-up sleeves, simple school-inspired outfit</p><p><b>남</b><br>loose white button-up shirt, slightly oversized shirt, dark knit vest, straight collar, rolled-up sleeves, dark slacks</p></div><div class="prompt-actions"><a class="btn source-link" href="https://x.com/seopk_/status/2108238055618605086" target="_blank" rel="noopener">X / ORIGINAL POST ↗</a><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></div></div></article></div><button class="btn back-btn" onclick="closePromptNotes()">← BACK TO MAIN MENU</button></section>
+<style>
+.prompt-page{padding:35px 0 25px}.prompt-page[hidden],.character-page[hidden],#archive[hidden],.hero[hidden],.quote[hidden]{display:none!important}.prompt-list{display:grid;gap:18px}.prompt-card{border:1px solid #393942;background:linear-gradient(135deg,#111116,#050506 75%);padding:20px;display:grid;grid-template-columns:minmax(220px,38%) 1fr;gap:22px}.prompt-gallery{position:relative;display:block;max-width:360px;margin:auto}.prompt-gallery img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid #34343b;background:#111}.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:42px;border:1px solid #777;background:rgba(5,5,8,.85);color:#eee;font-size:25px;cursor:pointer}.slide-arrow.prev{left:8px}.slide-arrow.next{right:8px}.slide-count{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.75);padding:5px 8px;font:10px monospace;color:#ddd}.prompt-gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid #34343b;background:#111}.prompt-info h3{font:700 17px monospace;letter-spacing:.04em;color:#eee;margin:12px 0}.prompt-info .prompt-text{white-space:normal;line-height:1.8}.prompt-clothes{border-top:1px solid #29292e;margin-top:12px;padding-top:10px}.prompt-clothes h4{font:11px monospace;color:#ddd;margin:0 0 10px}.prompt-clothes p{font:11px/1.7 monospace;color:#aeb0bc;margin:8px 0}.prompt-clothes b{color:#eee}.prompt-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.source-link{font-size:10px}.copy-prompt{color:#fff!important}.prompt-card .btn{cursor:pointer}@media(max-width:700px){.prompt-card{grid-template-columns:1fr;padding:14px;gap:14px}.prompt-gallery img{aspect-ratio:4/5}.prompt-info h3{font-size:15px}.prompt-actions .btn{padding:12px 14px}}
+</style>
+
+<section class="character-page" hidden="" id="characters">
+<div class="section-head"><h2>CHARACTER ARCHIVE / FILE_01</h2><small>PERSONAL DATA DIRECTORY</small></div>
+<div class="archive-terminal">
+<div class="terminal-bar"><span>● ● ●</span><span>/CHARACTERS/INDEX</span><span>DIR.01</span></div>
+<div class="archive-content">
+<p class="term-line">DIRECTORY : <span>/PERSONAL/CHARACTERS</span></p>
+<p class="term-line">ACCESS : <span class="online">GRANTED</span></p>
+<p class="term-line">CHARACTER DATA // INDEX</p>
+<div class="term-divider"></div>
+<article class="character-entry">
+<div class="character-thumb"><img alt="서필광 대표 이미지" src="CHAR_001.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : <span>CHAR_001</span> / STATUS : <span class="online">SAVED</span></p>
+<h3>서필광</h3>
+<p>GENDER : <span>MALE</span></p><p>AGE : <span>23</span></p>
+<p class="character-note">CHARACTER PROFILE // SEO PILGWANG</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1boy, solo, black hair, shaggy hair, messy hair, slanted eyes, black eyes, bronzed skin, silver hoop earring, handsome face, muscular male, broad shoulders, defined muscles, muscular arms, thick neck, defined chest, toned torso,</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 001</span>
+</article>
+<article class="character-entry">
+<div class="character-thumb"><img alt="이소혜 대표 이미지" src="CHAR_002.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : <span>CHAR_002</span> / STATUS : <span class="online">SAVED</span></p>
+<h3>이소혜</h3>
+<p>GENDER : <span>FEMALE</span></p><p>AGE : <span>24</span></p>
+<p class="character-note">CHARACTER PROFILE // LEE SOHYE</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1girl, long black hair, black eyes, wispy bangs, droopy eyes, fair skin</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 002</span>
+</article>
+<article class="character-entry">
+<div class="character-thumb"><img alt="이혜린 대표 이미지" src="CHAR_003.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : <span>CHAR_003</span> / STATUS : <span class="online">SAVED</span></p>
+<h3>이혜린</h3>
+<p>GENDER : <span>FEMALE</span></p><p>AGE : <span>21</span></p>
+<p class="character-note">CHARACTER PROFILE // LEE HYERIN</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1girl, pale skin, delicate face, large droopy eyes, dark gray eyes, thick eyelashes, straight eyebrows, small nose, small lips, pouty expression, flushed cheeks, short black hair, straight hair, layered hair, thick bangs, purple-pink gradient hair ends</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 003</span>
+</article><article class="character-entry">
+<div class="character-thumb"><img alt="백 화 대표 이미지" src="CHAR_004.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : <span string="CHAR_004">CHAR_001</span> / STATUS : <span class="online">MALE</span></p>
+<h3>백 화</h3>
+<p>GENDER : <span>MALE</span></p><p>AGE : <span>26</span></p>
+<p class="character-note">CHARACTER PROFILE // BAEK HWA</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1boy, very long hair, layered hair, deep violet hair, rich purple hair, voluminous hair, fluffy crown, tousled hair, long wispy bangs, face-framing strands, heavily layered sides, long flowing hair, below-chest-length hair, curled hair ends, white hair streak, asymmetrical hair, turquoise eyes, downturned eyes, long eyelashes, full lips, slightly upturned lips, teardrop beauty mark beneath one eye, refined appearance, elegant, muscular male, broad shoulders, defined muscles, muscular arms, thick neck, defined chest, toned torso</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 004</span>
+</article><article class="character-entry">
+<div class="character-thumb"><img alt="유 한 대표 이미지" src="CHAR_005.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : CHAR_005 / STATUS : SAVED</p>
+<h3>유 한</h3>
+<p>GENDER : <span>MALE</span></p>
+<p>AGE : <span>28</span></p>
+<p class="character-note">CHARACTER PROFILE // YU HAN</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1boy, long white hair, voluminous layered hair, fluffy hair, pure white bangs, black gradient hair tips, half-up ponytail, crown-tied hair, long loose back hair, upward-swept bangs, visible eyes, soft waves, wispy hair strands, black eyes, muscular male, broad shoulders, defined muscles, muscular arms, thick neck, defined chest, toned torso</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 005</span>
+</article><article class="character-entry">
+<div class="character-thumb"><img alt="강슬찬 대표 이미지" src="CHAR_006.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : CHAR_006 / STATUS : SAVED</p>
+<h3>강슬찬</h3>
+<p>GENDER : <span>MALE</span></p>
+<p>AGE : <span>19</span></p>
+<p class="character-note">CHARACTER PROFILE // KANG SEULCHAN</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1boy, handsome, medium-length hair, straight hair, dark ash brown hair, deep side part, messy layered bangs, bangs partially covering eyes, neck-length hair, half-lidded eyes, narrow eyes, upturned eyes, desaturated blue-gray eyes, soft facial features, soft jawline, pale skin, subtle dark circles, full lips, beauty mark under left eye, silver left earlobe piercing, thin silver left helix ring</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 006</span>
+</article><article class="character-entry">
+<div class="character-thumb"><img alt="주강혁 대표 이미지" src="CHAR_007.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : CHAR_007 / STATUS : SAVED</p>
+<h3>주강혁</h3>
+<p>GENDER : <span>MALE</span></p>
+<p>AGE : <span>21</span></p>
+<p class="character-note">CHARACTER PROFILE // JOO GANGHYEOK</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">mature male, tanned skin, athletic muscular build, tsurime, expressionless, dark brown eyes, sharp narrow wolf-like eyes, thick eyebrows, vivid scarlet red hair, short hair, undercut, layered textured hair, messy spiky bangs, 0.5::see through bangs::, multiple silver ear piercings, silver lip ring, black eyes,</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 007</span>
+</article>
+<article class="character-entry">
+<div class="character-thumb"><img alt="묵연 대표 이미지" src="CHAR_008.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : <span>CHAR_008</span> / STATUS : <span class="online">SAVED</span></p>
+<h3>묵연</h3>
+<p>GENDER : <span>MALE</span></p><p>AGE : <span>???</span></p>
+<p class="character-note">CHARACTER PROFILE // MUK YEON</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">male, adult male, extremely long black hair, waist-length hair, thick hair, voluminous hair, natural middle part, loose flowing waves, large soft waves, long face-framing bangs, layered hair, deep charcoal skin, dark ash-gray skin, matte skin texture, vivid crimson red irises, narrow vertical slit pupils, elongated almond-shaped eyes, deep black eye sockets, black sclera, eerie non-human gaze, single snake tail attached to the back of the waist, extending backward, hanging freely behind the body, trailing downward, separate from the torso and legs, subtle small snake scales around the temples and outer corners of the eyes, dark charcoal scales, fine overlapping scales, scales blending naturally into the skin, small subtle snake scales along the sides of the neck, dark charcoal scales, fine overlapping scales, scales blending naturally into the skin</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 008</span>
+</article><article class="character-entry">
+<div class="character-thumb"><img alt="류세린 대표 이미지" src="CHAR_009.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : CHAR_008 / STATUS : <span class="online">SAVED</span></p>
+<h3>류세린</h3>
+<p>GENDER : <span>FEMALE</span></p><p>AGE : <span>24</span></p>
+<p class="character-note">CHARACTER PROFILE // RYU SERIN</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1girl, solo, waist-length hair, long straight hair, black hair, 1.8::secret two-tone hair::, 1.8::red dyed hair on the back underside of the hair::, 1.5::black outer hair layer, black bangs, black side locks, black face-framing hair, black hair covering ears::, pale white skin, heterochromia, black right eye, red left eye, mole under left eye, languid eyes, tired eyes, decadent beauty, glamorous figure, shark teeth, sharp pointed teeth</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 008</span>
+</article>
+<article class="character-entry">
+<div class="character-thumb"><img alt="한태오 대표 이미지" src="CHAR_010.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : CHAR_009 / STATUS : <span class="online">SAVED</span></p>
+<h3>한태오</h3>
+<p>GENDER : <span>MALE</span></p><p>AGE : <span>25</span></p>
+<p class="character-note">CHARACTER PROFILE // HAN TAEO</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1boy, solo, bronze skin, black hair, short textured haircut, short cropped back and sides, clean short nape, compact hairstyle, long heavy fringe covering both eyes, straight dense bangs, lightly layered fringe, smooth sleek hair, subtle natural hair movement, prominent diagonal scar across left cheek, several small scattered facial scars, single small silver stud ear piercing, slim build, broad shoulders, defined shoulder line, firm physique</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 009</span>
+</article>
+<article class="character-entry">
+<div class="character-thumb"><img alt="서이로 대표 이미지" src="CHAR_011.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : CHAR_010 / STATUS : <span class="online">SAVED</span></p>
+<h3>서이로</h3>
+<p>GENDER : <span>FEMALE</span></p><p>AGE : <span>22</span></p>
+<p class="character-note">CHARACTER PROFILE // SEO IRO</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">1girl, 1.5::long silver-white hair::, 1.3::smooth silky hair::, straight hair, soft see-through bangs, heterochromia, left red eye, right orange eye, large round lively eyes, long defined eyelashes, rounded face, warm peach skin, small beauty mark under eye</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 010</span>
+</article>
+<article class="character-entry">
+<div class="character-thumb"><img alt="이주원 대표 이미지" src="CHAR_012.webp"/></div>
+<div class="character-data">
+<p class="term-line">FILE : <span>CHAR_012</span> / STATUS : <span class="online">SAVED</span></p>
+<h3>이주원</h3>
+<p>GENDER : <span>MALE</span></p><p>AGE : <span>27</span></p>
+<p class="character-note">CHARACTER PROFILE // LEE JUWON</p>
+<details><summary>PROMPT DATA / VIEW</summary><p class="prompt-text">boy, solo, silver gray hair, long straight blunt bangs, bangs covering eyes, long face-framing strands, short layered nape, messy spiky hair, 1.5::short side ponytail::, warm deep brown skin, long face, angular jawline, high cheekbones, straight nose, thin lips, 2::black cross dangling earring::</p><button class="btn copy-prompt" onclick="copyPrompt(this)">COPY PROMPT</button></details>
+</div><span class="file-count">IMG / 012</span>
+</article>
+<button class="btn back-btn" onclick="closeArchive()">← BACK TO MAIN MENU</button>
+</div>
+</div>
+
+</section>
+<style>
+.character-page{padding:35px 0 20px}.archive-terminal{border:1px solid #3b3b43;background:#08080a;box-shadow:0 0 0 4px #0c0c0f}.archive-content{padding:clamp(20px,4vw,38px)}.character-empty{display:flex;align-items:center;gap:18px;padding:25px 0;border-top:1px solid #29292e;border-bottom:1px solid #29292e;color:#dddde5}.file-icon{font:25px monospace;color:#aeb0bc;border:1px solid #45454e;padding:12px}.character-empty strong{font:13px monospace;letter-spacing:.1em}.character-empty p{font-size:12px;color:#85858d;margin:8px 0 0}.file-count{margin-left:auto;font:10px monospace;color:#777781}.back-btn{margin-top:25px;cursor:pointer;color:#eee}.character-page .section-head{margin-top:0}
+.character-entry{display:grid;grid-template-columns:130px 1fr auto;gap:22px;align-items:start;padding:22px 0;border-top:1px solid #29292e;border-bottom:1px solid #29292e;color:#dddde5}.character-thumb{width:130px;height:150px;border:1px solid #44444e;background:#111;overflow:hidden;align-self:start;margin-top:34px}.character-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(.2) contrast(1.03)}.character-data h3{font:700 19px monospace;letter-spacing:.04em;margin:12px 0;color:#eee}.character-data>p:not(.term-line):not(.character-note){font:10px/1.7 monospace;letter-spacing:.06em;color:#888891;margin:5px 0}.character-data>p span{color:#c9c9d2}.character-note{font-size:11px;color:#777781;margin:12px 0 0}.character-entry .file-count{align-self:start}@media(max-width:600px){.character-entry{grid-template-columns:90px 1fr;gap:13px}.character-thumb{width:90px;height:115px;margin-top:25px}.character-data h3{font-size:14px}.character-entry .file-count{display:none}.character-data .term-line{font-size:7px}}
+</style>
+<script>
+function showMain(){document.querySelector('.hero').hidden=false;document.getElementById('archive').hidden=false;document.querySelector('.quote').hidden=false;document.getElementById('characters').hidden=true;document.getElementById('prompt-notes').hidden=true;window.scrollTo(0,0);}
+function openArchive(e){if(e)e.preventDefault();document.querySelector('.hero').hidden=true;document.getElementById('archive').hidden=true;document.querySelector('.quote').hidden=true;document.getElementById('prompt-notes').hidden=true;document.getElementById('characters').hidden=false;window.scrollTo(0,0);}
+function closeArchive(){showMain();history.replaceState(null,'',location.pathname);}
+function openPromptNotes(e){if(e)e.preventDefault();document.querySelector('.hero').hidden=true;document.getElementById('archive').hidden=true;document.querySelector('.quote').hidden=true;document.getElementById('characters').hidden=true;document.getElementById('prompt-notes').hidden=false;window.scrollTo(0,0);}
+function closePromptNotes(){showMain();history.replaceState(null,'',location.pathname);}
+function slidePrompt(button,dir){const gallery=button.closest('.prompt-gallery');const imgs=JSON.parse(gallery.dataset.images);let i=Number(gallery.dataset.index||0);i=(i+dir+imgs.length)%imgs.length;gallery.dataset.index=i;gallery.querySelector('img').src=imgs[i];gallery.querySelector('.slide-count').textContent=String(i+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0');}
+function copyPrompt(button){const text=button.previousElementSibling.innerText;navigator.clipboard.writeText(text).then(()=>{button.textContent='COPIED';setTimeout(()=>button.textContent='COPY PROMPT',1200)}).catch(()=>{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();button.textContent='COPIED'});}
+window.addEventListener('load',()=>{document.getElementById('prompt-notes').hidden=true;document.getElementById('characters').hidden=true;});
+</script>
+<div class="quote"><p>“A collection of things<br/>that feel like me.”</p><span>PERSONAL CREATIVE ARCHIVE // END OF FILE</span></div></main>
+<footer class="wrap"><span>CONTINUE? — PERSONAL CREATIVE SPACE</span><span>STATUS : ALWAYS CREATING</span></footer>
+
+<style>
+[hidden] { display: none !important; }
+body.archive-view .hero,
+body.archive-view #archive,
+body.archive-view .quote,
+body.archive-view .prompt-notes-section { display: none !important; }
+body.prompt-view .hero,
+body.prompt-view #archive,
+body.prompt-view .quote,
+body.prompt-view .character-section { display: none !important; }
+</style>
+<script>
+(function(){
+  function getPromptSection(){
+    const heading = Array.from(document.querySelectorAll('h1,h2,h3,h4,div,section'))
+      .find(el => el.children.length < 5 && el.textContent.trim().includes('PROMPT NOTES / FILE_02'));
+    return heading ? (heading.closest('section') || heading.closest('.section') || heading.parentElement.parentElement) : null;
+  }
+  function getCharacterSection(){
+    const heading = Array.from(document.querySelectorAll('h1,h2,h3,h4,div,section'))
+      .find(el => el.children.length < 5 && el.textContent.trim().includes('CHARACTER ARCHIVE / FILE_01'));
+    return heading ? (heading.closest('section') || heading.closest('.section') || heading.parentElement.parentElement) : null;
+  }
+  const promptSection = getPromptSection();
+  const characterSection = getCharacterSection();
+  if(promptSection) promptSection.id = 'prompt-notes-view';
+  if(characterSection) characterSection.id = 'character-archive-view';
+
+  window.showMain = function(){
+    document.body.classList.remove('archive-view','prompt-view');
+    if(promptSection) promptSection.hidden = true;
+    if(characterSection) characterSection.hidden = true;
+    window.scrollTo(0,0);
+  };
+  window.openArchive = function(e){
+    if(e)e.preventDefault();
+    document.body.classList.add('archive-view');
+    document.body.classList.remove('prompt-view');
+    if(promptSection) promptSection.hidden = true;
+    if(characterSection) characterSection.hidden = false;
+    window.scrollTo(0,0);
+  };
+  window.openPromptNotes = function(e){
+    if(e)e.preventDefault();
+    document.body.classList.add('prompt-view');
+    document.body.classList.remove('archive-view');
+    if(promptSection) promptSection.hidden = false;
+    if(characterSection) characterSection.hidden = true;
+    window.scrollTo(0,0);
+  };
+  function ifcharacter(){}
+  window.closeArchive = window.showMain;
+  window.closePromptNotes = window.showMain;
+  window.addEventListener('DOMContentLoaded', function(){
+    if(promptSection) promptSection.hidden = true;
+    if(characterSection) characterSection.hidden = true;
+  });
+})();
+</script>
+
+</body></html>
